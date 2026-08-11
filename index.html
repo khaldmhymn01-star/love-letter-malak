@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعتراف حب 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #0a1628 0%, #0d2847 40%, #1a3a5c 100%);
+            padding: 20px;
+            direction: rtl;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* أمواج خلفية */
+        .waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.1) 25%, 
+                transparent 50%
+            );
+            animation: waveMove 8s linear infinite;
+            border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+        }
+
+        .wave:nth-child(2) {
+            animation-duration: 12s;
+            opacity: 0.5;
+            bottom: -20px;
+        }
+
+        .wave:nth-child(3) {
+            animation-duration: 16s;
+            opacity: 0.3;
+            bottom: -40px;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* النجوم */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+            opacity: 0.4;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 60px;
+            padding: 45px 40px;
+            max-width: 520px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        /* الأيقونة */
+        .icon-container {
+            display: inline-block;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 15px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .icon-container .emoji {
+            font-size: 4.5rem;
+            display: block;
+        }
+
+        /* النصوص */
+        h1 {
+            color: #e8f4fd;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 20px rgba(0, 150, 255, 0.15);
+        }
+
+        .subtitle {
+            color: rgba(200, 220, 240, 0.6);
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 24px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 30px 20px;
+            border-radius: 40px;
+            margin: 15px 0 30px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .question-box p {
+            color: #d0e4f5;
+            font-size: 1.3rem;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .question-box .highlight {
+            color: #7ec8ff;
+            font-weight: 600;
+            text-shadow: 0 0 30px rgba(100, 180, 255, 0.2);
+        }
+
+        .question-box .heart-icon {
+            color: #ff6b9d;
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* الأزرار */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0 10px;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زر YES - أزرق بحري */
+        .btn-yes {
+            background: linear-gradient(145deg, #0d3b66, #1a5276);
+            color: #e8f4fd;
+            box-shadow: 0 4px 25px rgba(13, 59, 102, 0.4);
+            border: 1px solid rgba(100, 180, 255, 0.2);
+        }
+
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 180, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 35px rgba(13, 59, 102, 0.6);
+            background: linear-gradient(145deg, #1a5276, #0d3b66);
+            border-color: rgba(100, 180, 255, 0.4);
+        }
+
+        .btn-yes:hover::before {
+            opacity: 1;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        /* زر NO - أبيض حليبي */
+        .btn-no {
+            background: linear-gradient(145deg, #f5f0eb, #e8e0d8);
+            color: #1a3a5c;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(145deg, #faf5f0, #ede5dd);
+        }
+
+        .btn-no:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* رسالة الحب */
+        .love-message {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px 20px;
+            border-radius: 40px;
+            margin-top: 25px;
+            border: 1px solid rgba(100, 180, 255, 0.15);
+            animation: fadeInUp 0.7s ease;
+        }
+
+        .love-message.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .love-message h2 {
+            color: #7ec8ff;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .love-message p {
+            color: #c8dce8;
+            font-size: 1.05rem;
+            line-height: 2;
+        }
+
+        .love-message .big-heart {
+            font-size: 3rem;
+            display: block;
+            margin: 10px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .love-message .sub-love {
+            color: rgba(200, 220, 240, 0.5);
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        /* رسالة "لا" المقلب */
+        .no-message {
+            display: none;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 25px 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            animation: shake 0.5s ease;
+        }
+
+        .no-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-12px); }
+            40% { transform: translateX(12px); }
+            60% { transform: translateX(-8px); }
+            80% { transform: translateX(8px); }
+        }
+
+        .no-message p {
+            color: #a0bcd4;
+            font-size: 1.1rem;
+        }
+
+        .no-message .emoji {
+            font-size: 2.5rem;
+        }
+
+        /* التذييل */
+        .footer {
+            margin-top: 25px;
+            color: rgba(200, 220, 240, 0.25);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer a {
+            color: rgba(100, 180, 255, 0.3);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: rgba(100, 180, 255, 0.6);
+        }
+
+        /* غيمة صغيرة */
+        .cloud {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.03);
+            font-size: 5rem;
+            z-index: 0;
+            pointer-events: none;
+            animation: cloudFloat 25s linear infinite;
+        }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(calc(100vw + 200px)); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 30px 18px; }
+            h1 { font-size: 1.8rem; }
+            .question-box p { font-size: 1.1rem; }
+            .btn { padding: 14px 30px; font-size: 1rem; min-width: 100px; }
+            .buttons { gap: 12px; }
+            .icon-container .emoji { font-size: 3.5rem; }
+            .love-message h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية نجوم -->
+    <div class="stars" id="stars"></div>
+
+    <!-- أمواج -->
+    <div class="waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- غيوم -->
+    <div class="cloud" style="top: 10%; animation-duration: 30s; font-size: 4rem;">☁️</div>
+    <div class="cloud" style="top: 30%; animation-duration: 40s; animation-delay: 10s; font-size: 3rem;">☁️</div>
+    <div class="cloud" style="top: 60%; animation-duration: 35s; animation-delay: 20s; font-size: 5rem;">☁️</div>
+
+    <div class="card">
+        <!-- أيقونة -->
+        <div class="icon-container">
+            <span class="emoji">🌊</span>
+        </div>
+
+        <h1>رسالة إلى ملاكي 💙</h1>
+        <div class="subtitle">✦ من أعماق البحر إلى قلبك ✦</div>
+
+        <div class="question-box">
+            <p>
+                هل تقبلينني<br>
+                <span class="highlight">شريكاً لحياتك</span>
+                <span class="heart-icon">❤️</span><br>
+                <span style="font-size: 0.9rem; color: rgba(200,220,240,0.4);">(بحارٌ ينتظرُ ضفافَ قلبكِ)</span>
+            </p>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">نعم 💙</button>
+            <button class="btn btn-no" id="noBtn">لا 🤍</button>
+        </div>
+
+        <!-- رسالة الحب -->
+        <div class="love-message" id="loveMessage">
+            <span class="big-heart">💙💙💙</span>
+            <h2>أحبكِ أيضاً! 💞</h2>
+            <p>
+                منذُ رأيتُكِ، أصبحَ البحرُ أعمقَ،<br>
+                والسماءُ أوسعَ، والقلبُ ينبضُ باسمكِ فقط.<br><br>
+                <strong style="color: #7ec8ff;">سأكونُ ميناءَكِ الآمنَ إلى الأبد. 🌊</strong>
+            </p>
+            <div class="sub-love">✦ رسالةٌ من أعماق المحيط ✦</div>
+        </div>
+
+        <!-- رسالة "لا" المقلب -->
+        <div class="no-message" id="noMessage">
+            <p>
+                <span class="emoji">😏</span> زر "لا" لا يعمل في بحر الحب!<br>
+                <span style="font-size: 1.5rem; color: #7ec8ff;">💙 اضغطي "نعم" 💙</span>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: rgba(200,220,240,0.4);">
+                (حتى لو رفضتِ، موجُ قلبي سيظلُّ يبحثُ عنكِ)
+            </p>
+        </div>
+
+        <div class="footer">
+            🌊 مع الحب، ملاكُكِ البحري 🌊
+            <br>
+            <span
